@@ -1521,7 +1521,7 @@ Disassembly of section .text:
   40167d:	repz ret
 
 000000000040167f <getbuf>:
-  40167f:	sub    $0x18,%rsp
+  40167f:	sub    $0x18,%rsp ; 8 B 栈帧对齐，16 B 数组
   401683:	mov    %rsp,%rdi
   401686:	call   4018e4 <Gets>
   40168b:	mov    $0x1,%eax
