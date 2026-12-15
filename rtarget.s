@@ -909,7 +909,7 @@ Disassembly of section .text:
   401886:	c3                   	ret
 
 0000000000401887 <add_xy>:
-  401887:	48 8d 04 37          	lea    (%rdi,%rsi,1),%rax
+  401887:	48 8d 04 37          	lea    (%rdi,%rsi,1),%rax ; %rax = %rdi + %rsi
   40188b:	c3                   	ret
 
 000000000040188c <addval_372>:
@@ -922,10 +922,14 @@ Disassembly of section .text:
 
 000000000040189a <setval_155>:
   40189a:	c7 07 58 89 e0 c3    	movl   $0xc3e08958,(%rdi)
+  ; 89 e0	movl %esp %eax
+  ; c3	ret
   4018a0:	c3                   	ret
 
 00000000004018a1 <addval_245>:
   4018a1:	8d 87 89 ca 20 c0    	lea    -0x3fdf3577(%rdi),%eax
+  ; 89 ca	movl %ecx, %edx
+  ; 20 c0	andb %al, %al
   4018a7:	c3                   	ret
 
 00000000004018a8 <getval_483>:
@@ -934,10 +938,14 @@ Disassembly of section .text:
 
 00000000004018ae <setval_231>:
   4018ae:	c7 07 89 c1 08 db    	movl   $0xdb08c189,(%rdi)
+  ; 89 c1	movl %eax, %ecx
+  ; 08 db	orb %bl, %bl
   4018b4:	c3                   	ret
 
 00000000004018b5 <setval_486>:
   4018b5:	c7 07 89 ca 84 db    	movl   $0xdb84ca89,(%rdi)
+  ; 89 ca	movl %ecx, %edx
+  ; 84 db	testb %bl, %bl
   4018bb:	c3                   	ret
 
 00000000004018bc <getval_210>:
@@ -950,6 +958,8 @@ Disassembly of section .text:
 
 00000000004018c9 <getval_301>:
   4018c9:	b8 89 d6 20 d2       	mov    $0xd220d689,%eax
+  ; 89 d6	movl %edx, %esi
+  ; 20 d2	andb %dl, %dl
   4018ce:	c3                   	ret
 
 00000000004018cf <setval_459>:
@@ -962,6 +972,7 @@ Disassembly of section .text:
 
 00000000004018dd <addval_395>:
   4018dd:	8d 87 88 d6 20 d2    	lea    -0x2ddf2978(%rdi),%eax
+  ; 20 d2	andb %dl, %dl
   4018e3:	c3                   	ret
 
 00000000004018e4 <getval_425>:
@@ -994,18 +1005,24 @@ Disassembly of section .text:
 
 0000000000401912 <setval_222>:
   401912:	c7 07 89 d6 08 c0    	movl   $0xc008d689,(%rdi)
+  ; 89 d6	movl %edx, %esi
+  ; 08 c0	orb %al, %al
   401918:	c3                   	ret
 
 0000000000401919 <setval_232>:
   401919:	c7 07 c8 48 89 e0    	movl   $0xe08948c8,(%rdi)
+  ; 48 89 e0	movq %rsp, %rax
   40191f:	c3                   	ret
 
 0000000000401920 <getval_201>:
   401920:	b8 89 c1 20 d2       	mov    $0xd220c189,%eax
+  ; 89 c1	movl %eax, %ecx
+  ; 20 d2	andb %dl, %dl
   401925:	c3                   	ret
 
 0000000000401926 <getval_269>:
   401926:	b8 81 ca 08 d2       	mov    $0xd208ca81,%eax
+  ; 08 d2	orb %dl, %dl
   40192b:	c3                   	ret
 
 000000000040192c <getval_299>:
@@ -1014,6 +1031,8 @@ Disassembly of section .text:
 
 0000000000401932 <addval_479>:
   401932:	8d 87 48 89 e0 c3    	lea    -0x3c1f76b8(%rdi),%eax
+  ; 48 89 e0	movq %rsp, %rax
+  ; c3	ret
   401938:	c3                   	ret
 
 0000000000401939 <getval_466>:
@@ -1030,6 +1049,7 @@ Disassembly of section .text:
 
 000000000040194d <addval_414>:
   40194d:	8d 87 09 ca 20 d2    	lea    -0x2ddf35f7(%rdi),%eax
+  ; 20 d2	andb %dl, %dl
   401953:	c3                   	ret
 
 0000000000401954 <setval_484>:

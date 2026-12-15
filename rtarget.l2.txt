@@ -1,0 +1,57 @@
+401863
+偏移量=4
+4018b0
+4018b7
+4018ca
+401934 读栈基址
+401868
+401887
+401868
+4017ad
+cookie
+
+读偏移
+
+401863	popq %rax
+		ret
+
+4018b0	movl %eax,%ecx
+		ret
+
+4018b7	movl %ecx,%edx
+		ret
+
+4018ca	movl %edx,%esi
+		ret
+
+
+
+读栈基址
+
+401934	movq %rsp,%rax
+		ret
+
+401868	movq %rax,%rdi
+		ret
+
+
+
+求和
+
+401887	%rax <- %rdi + %rsi
+		ret
+
+
+
+复制到参数
+
+401868	movq %rax,%rdi
+		ret
+
+
+
+
+esi 只能来自 edx (4018ca)
+edx 只能来自 ecx (4018b7)
+ecx 只能来自 eax (4018b0)
+rax <- rdi + rsi
